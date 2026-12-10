@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css">
+  <link href="./output.css" rel="stylesheet">
+  <title>Movie Hub | Movie Finder</title>
+</head>
+
+<body class="relative min-h-screen overflow-x-hidden bg-zinc-950 text-zinc-100 antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Ambient Cinema Glow Background -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-48 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-rose-600/20 via-red-500/10 to-amber-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-rose-950/30 blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_15%,#09090b_85%)]"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Navbar -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl transition-all">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-700 shadow-lg shadow-rose-600/30 ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v3h2.5l1.5-3H4zm4.5 0l-1.5 3h3l1.5-3H8.5zm5 0l-1.5 3h3l1.5-3h-3zm5 0l-1.5 3H20V6h-1.5zM4 11v7h16v-7H4z" />
+          </svg>
+        </div>
+        <h1 class="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-xl font-bold tracking-tight text-transparent">
+          Movie Finder
+        </h1>
+      </a>
+
+      <button id="hamburger" type="button" aria-label="Open menu"
+        class="rounded-xl border border-white/10 bg-white/5 p-2.5 text-zinc-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="options" class="hidden border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-3 text-sm text-zinc-300">
+        <a href="index.html" class="rounded-lg px-3 py-2 font-medium transition hover:bg-white/5 hover:text-white">Home</a>
+        <a href="#movieHub" class="rounded-lg px-3 py-2 font-medium transition hover:bg-white/5 hover:text-white">Recommended</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-32">
+
+    <!-- Hero Search Section -->
+    <section class="relative mx-auto max-w-3xl text-center">
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-medium text-rose-300 backdrop-blur-md">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500"></span>
+        Discover Cinema, Cast & Ratings
+      </div>
+
+      <h1 class="bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
+        Your Gateway to Every Story on Screen
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base text-zinc-400 sm:text-lg">
+        Search any title instantly or explore recommended movies below.
+      </p>
+
+      <!-- Glowing Search Bar -->
+      <form id="searchmovie" class="group relative mt-9 flex flex-col gap-3 rounded-2xl border border-white/10 bg-zinc-900/70 p-2 shadow-2xl shadow-black/80 backdrop-blur-xl transition-all focus-within:border-rose-500/50 focus-within:ring-4 focus-within:ring-rose-500/10 sm:flex-row">
+        <div class="relative flex flex-1 items-center">
+          <svg class="pointer-events-none absolute left-4 h-5 w-5 text-zinc-500 transition-colors group-focus-within:text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input type="text" id="movieInput" placeholder="Enter Movie Name..."
+            class="w-full rounded-xl bg-transparent py-3.5 pl-12 pr-4 text-white placeholder-zinc-500 focus:outline-none">
+        </div>
+        <button type="submit"
+          class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-rose-600/25 transition-all duration-200 hover:from-rose-500 hover:to-red-500 hover:shadow-rose-500/40 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
+          Search
+        </button>
+      </form>
+    </section>
+
+    <!-- Recommended & Search Results Section -->
+    <section class="mt-16">
+      <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="h-5 w-1 rounded-full bg-rose-500"></span>
+          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Featured & Search Results
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-zinc-400">Select a movie for details</span>
+      </div>
+
+      <!-- Movie Grid (Pre-filled static HTML cards; replaced when your script.js updates #movieHub) -->
+      <div id="movieHub" class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+
+        <a href="movie-details.html?id=tt0816692"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_SX300.jpg" alt="Interstellar" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2014
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Interstellar</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt0482571"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BMjA4NDI0MTIxNF5BMl5BanBnXkFtZTYwNTM0MzY2._V1_SX300.jpg" alt="The Prestige" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2006
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">The Prestige</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt1375666"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg" alt="Inception" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2010
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Inception</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt0468569"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_SX300.jpg" alt="The Dark Knight" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2008
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">The Dark Knight</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt15239678"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGViXkEyXkFqcGc@._V1_SX300.jpg" alt="Dune: Part Two" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2024
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Dune: Part Two</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt15398776"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_SX300.jpg" alt="Oppenheimer" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2023
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Oppenheimer</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt4154796"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_SX300.jpg" alt="Avengers: Endgame" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2019
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Avengers: Endgame</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt1856101"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_SX300.jpg" alt="Blade Runner 2049" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2017
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Blade Runner 2049</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt9362722"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_SX300.jpg" alt="Spider-Man: Across the Spider-Verse" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2023
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Spider-Man: Across the Spider-Verse</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+        <a href="movie-details.html?id=tt6751668"
+           class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/50 hover:shadow-2xl hover:shadow-rose-600/20">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800">
+            <img src="https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_SX300.jpg" alt="Parasite" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 transition-opacity group-hover:opacity-60"></div>
+            <span class="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
+              2019
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-3.5">
+            <h3 class="line-clamp-1 text-sm font-semibold text-zinc-100 transition-colors group-hover:text-rose-400">Parasite</h3>
+            <p class="mt-1 text-xs text-zinc-500">Movie</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

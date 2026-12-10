@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <title>Movie Details | Movie Finder</title>
+</head>
+<body class="relative min-h-screen overflow-x-hidden bg-zinc-950 text-zinc-100 antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Ambient Cinematic Background Glow -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 h-[34rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-rose-600/20 via-red-500/10 to-amber-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-rose-900/10 blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_20%,#09090b_85%)]"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Navbar -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-zinc-950/70 backdrop-blur-xl transition-all">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-700 shadow-lg shadow-rose-600/30 ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v3h2.5l1.5-3H4zm4.5 0l-1.5 3h3l1.5-3H8.5zm5 0l-1.5 3h3l1.5-3h-3zm5 0l-1.5 3H20V6h-1.5zM4 11v7h16v-7H4z" />
+          </svg>
+        </div>
+        <span class="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-xl font-bold tracking-tight text-transparent">
+          Movie Finder
+        </span>
+      </a>
+
+      <a href="index.html"
+        class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-300 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
+        <svg class="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <span>Back to search</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-32">
+    <h1 class="sr-only">Movie Details</h1>
+
+    <!-- Glassmorphic Hero Card -->
+    <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/50 p-6 shadow-2xl shadow-black/80 backdrop-blur-2xl sm:p-10 lg:p-12">
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-500/40 to-transparent"></div>
+
+      <!-- Automatically styles injected tags (img, h2, h3, p, strong, span) -->
+      <div id="movie-detail"
+        class="grid items-start gap-10 md:grid-cols-[320px_1fr] lg:gap-14
+               [&_img]:w-full [&_img]:rounded-2xl [&_img]:object-cover [&_img]:shadow-2xl [&_img]:shadow-black/90 [&_img]:ring-1 [&_img]:ring-white/15
+               [&_h2]:bg-gradient-to-r [&_h2]:from-white [&_h2]:via-zinc-100 [&_h2]:to-zinc-400 [&_h2]:bg-clip-text [&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-transparent sm:[&_h2]:text-4xl
+               [&_h3]:mt-6 [&_h3]:text-xs [&_h3]:font-bold [&_h3]:uppercase [&_h3]:tracking-widest [&_h3]:text-rose-400
+               [&_p]:mt-3 [&_p]:text-base [&_p]:leading-relaxed [&_p]:text-zinc-300
+               [&_strong]:font-semibold [&_strong]:text-white
+               [&_span]:inline-block [&_span]:rounded-full [&_span]:border [&_span]:border-white/10 [&_span]:bg-white/5 [&_span]:px-3 [&_span]:py-1 [&_span]:text-xs [&_span]:font-medium [&_span]:text-zinc-200">
+
+        <!-- Skeleton Loader (Replaced when movie-details.js populates) -->
+        <div class="aspect-[2/3] w-full animate-pulse rounded-2xl bg-zinc-800/80 ring-1 ring-white/10"></div>
+        <div class="space-y-6 py-2">
+          <div class="h-10 w-3/4 animate-pulse rounded-xl bg-zinc-800/80"></div>
+          <div class="flex gap-3">
+            <div class="h-7 w-20 animate-pulse rounded-full bg-zinc-800/80"></div>
+            <div class="h-7 w-24 animate-pulse rounded-full bg-zinc-800/80"></div>
+            <div class="h-7 w-16 animate-pulse rounded-full bg-zinc-800/80"></div>
+          </div>
+          <div class="space-y-3 pt-4">
+            <div class="h-4 w-full animate-pulse rounded bg-zinc-800/60"></div>
+            <div class="h-4 w-5/6 animate-pulse rounded bg-zinc-800/60"></div>
+            <div class="h-4 w-4/6 animate-pulse rounded bg-zinc-800/60"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="movie-details.js"></script>
+</body>
+</html>
